@@ -1,21 +1,19 @@
-name: Sync latest APK to GitHub Pages
+name: Deploy Pages download mirror
 
-# Runs whenever a stable release is published, and can be re-run manually.
-# Pages is deployed as an artifact (Settings → Pages → Source: GitHub Actions),
-# so the ~6 MB latest.apk is NOT committed to git: the repository history no
-# longer grows by one APK per release. Only the small stable.json / checksum
-# files are committed (the app reads stable.json from raw.githubusercontent).
+# Stable releases update docs/dl/stable.json before the GitHub Release is
+# published. This workflow only stages the release APK into the Pages artifact
+# and deploys the site; it never commits metadata and never deletes releases.
 on:
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to sync (defaults to the latest non-prerelease)
+        description: Release tag to deploy (defaults to the latest stable release)
         required: false
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -24,16 +22,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
+  deploy:
     if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
-      - name: Resolve release tag
+      - name: Resolve stable release tag
         id: rel
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,80 +43,36 @@ jobs:
           set -euo pipefail
           if [ -n "${INPUT_TAG:-}" ]; then
             tag="$INPUT_TAG"
+          elif [ "${{ github.event_name }}" = "release" ]; then
+            tag="${{ github.event.release.tag_name }}"
           else
-            tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq '.tagName')"
+            tag="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
+              --json tagName,isPrerelease \
+              --jq '[.[] | select(.isPrerelease == false)][0].tagName')"
           fi
+          test -n "$tag"
+          case "$tag" in
+            *[ab][0-9]) echo "::error::test release $tag must not be deployed as stable"; exit 1 ;;
+          esac
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           mkdir -p /tmp/rel
-          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json body --jq .body > /tmp/rel/notes.md 2>/dev/null || true
-          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'update-manifest.json' --pattern '*.apk' --dir /tmp/rel
 
-      - name: Download release manifest
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.rel.outputs.tag }}
+      - name: Verify APK and stage the Pages artifact
         run: |
           set -euo pipefail
-          mkdir -p /tmp/rel
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern 'update-manifest.json' --dir /tmp/rel
-          python3 .github/scripts/write_meta.py /tmp/rel/update-manifest.json /tmp/rel/meta.env
-
-      - name: Stage APK into the Pages artifact
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.rel.outputs.tag }}
-        run: |
-          set -euo pipefail
-          source /tmp/rel/meta.env
-          apk_name="pushmi-${VERSION}-release-signed.apk"
-          mkdir -p docs/dl
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern 'pushmi-*-release-signed.apk' --dir /tmp/rel
-          got="$(find /tmp/rel -name 'pushmi-*-release-signed.apk' | head -1)"
-          echo "sha of asset: $(sha256sum "$got" | awk '{print $1}')"
-          echo "sha in manifest: $SHA256"
-          [ "$(sha256sum "$got" | awk '{print $1}')" = "$SHA256" ] || { echo "APK sha mismatch"; exit 1; }
-          find docs/dl -maxdepth 1 -type f -name 'pushmi-*-release-signed.apk' -delete
-          find docs/dl -maxdepth 1 -type f -name 'SHA256SUMS-*.txt' -delete
-          cp "$got" docs/dl/latest.apk
-          printf '%s  %s\n' "$SHA256" "$apk_name" > "docs/dl/SHA256SUMS-${VERSION}.txt"
-
-          python3 .github/scripts/patch_stable.py "$VERSION" "$VERSION_CODE" "$SHA256" "$TAG" "$apk_name" "${SOURCE_COMMIT:-}" "$(cat /tmp/rel/notes.md 2>/dev/null || true)"
-
-      # Keep exactly one public release: the tag just synced. Release assets are
-      # the only per-version copy now (Pages serves a single latest.apk).
-      - name: Delete older releases and tags
-        if: github.event_name == 'release'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          KEEP_TAG: ${{ steps.rel.outputs.tag }}
-        run: |
-          set -euo pipefail
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
-            --json tagName --jq '.[].tagName' | while read -r tag; do
-            [ -z "$tag" ] && continue
-            [ "$tag" = "$KEEP_TAG" ] && continue
-            echo "deleting release $tag"
-            gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || \
-              echo "::warning::could not delete release $tag"
-          done
-          echo "releases now:"
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 100
-
-      - name: Commit stable.json and checksum (no APK)
-        run: |
-          set -euo pipefail
-          source /tmp/rel/meta.env
-          git config user.name "PushMi Pages Bot"
-          git config user.email "pages-bot@pushmi.local"
-          git add -A updates docs/dl
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "already in sync"
-            exit 0
-          fi
-          git commit -m "pages: sync ${VERSION} metadata (auto)"
-          git push origin HEAD:main
+          manifest=/tmp/rel/update-manifest.json
+          apk="$(find /tmp/rel -maxdepth 1 -name '*.apk' | head -n1)"
+          test -n "$apk" || { echo "::error::no APK asset"; exit 1; }
+          expected="$(python3 -c 'import json;print(json.load(open("/tmp/rel/update-manifest.json"))["sha256"])')"
+          actual="$(sha256sum "$apk" | awk '{print $1}')"
+          [ "$actual" = "$expected" ] || { echo "::error::APK SHA-256 mismatch"; exit 1; }
+          version="$(python3 -c 'import json;print(json.load(open("/tmp/rel/update-manifest.json"))["version_name"])')"
+          cp "$apk" docs/dl/latest.apk
+          cp /tmp/rel/update-manifest.json docs/dl/stable.json
+          printf '%s  %s\n' "$actual" "$(basename "$apk")" > "docs/dl/SHA256SUMS-${version}.txt"
+          echo "staged $(basename "$apk") as docs/dl/latest.apk ($actual)"
 
       - uses: actions/configure-pages@v5
 
@@ -123,15 +80,5 @@ jobs:
         with:
           path: docs
 
-  deploy:
-    needs: sync
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
-    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

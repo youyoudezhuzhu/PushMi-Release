@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "channel": "stable",
+  "published": true,
+  "version_name": "2.6.22",
+  "version_code": 77,
+  "apk_url": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.22/pushmi-2.6.22-release-signed.apk",
+  "sha256": "be67e41810047daa4e4800562fbe6644d57bc9ef5ed3c883a0976b00671098e4",
+  "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
+  "source_commit": "6331a3a05571d3a92b300974600790df4599a16e",
+  "release_notes": "## PushMi 2.6.22\n\n**修复暂停/恢复被 RTSP 时钟应答反复重启的问题**\n\n- 修复接收端发送 SETUP 时复用 CSeq 导致暂停状态被反复覆盖\n- 每条连接独立分配发送端 CSeq；实测暂停/恢复循环正常\n- 包含妙播封面/歌名/歌手/进度同步、反向控制、心跳看门狗等改进\n\n版本 2.6.22 / 77；生产签名 `9f97b2e8…`。\n",
+  "notes": "## PushMi 2.6.22\n\n**修复暂停/恢复被 RTSP 时钟应答反复重启的问题**\n\n- 修复接收端发送 SETUP 时复用 CSeq 导致暂停状态被反复覆盖\n- 每条连接独立分配发送端 CSeq；实测暂停/恢复循环正常\n- 包含妙播封面/歌名/歌手/进度同步、反向控制、心跳看门狗等改进\n\n版本 2.6.22 / 77；生产签名 `9f97b2e8…`。\n",
+  "published_at": "2026-11-18T14:09:40Z"
+}

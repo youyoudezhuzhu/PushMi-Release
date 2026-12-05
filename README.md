@@ -23,9 +23,13 @@ https://youyoudezhuzhu.github.io/PushMi-Release/
 
 ### 历史版本
 
-需要旧版本或核对每个版本的说明，请到
-[Releases](https://github.com/youyoudezhuzhu/PushMi-Release/releases) 下载
-`pushmi-<版本>-release-signed.apk` 与对应的 `SHA256SUMS-<版本>.txt`。
+GitHub Releases 永久保留每个版本的 APK、`SHA256SUMS-<版本>.txt` 和
+`update-manifest.json`；每个版本的清单快照在 `history/stable/` 与
+`history/test/`。Gitee 只保留最新稳定版、最新测试版 APK 各一个。
+
+- [全部 Releases](https://github.com/youyoudezhuzhu/PushMi-Release/releases)
+- [稳定版清单](https://raw.githubusercontent.com/youyoudezhuzhu/PushMi-Release/main/updates/stable.json)
+- [测试版清单](https://raw.githubusercontent.com/youyoudezhuzhu/PushMi-Release/main/updates/test.json)
 
 ### 给自动化/脚本用
 
@@ -35,8 +39,10 @@ https://youyoudezhuzhu.github.io/PushMi-Release/
 https://raw.githubusercontent.com/youyoudezhuzhu/PushMi-Release/main/updates/stable.json
 ```
 
-- 正式包使用固定签名证书；不同签名的旧版本可能需要先卸载再安装。
-- 卸载会清除本地设置，PMD1 设备码可能与旧安装不同；已有 Plus 用户如遇设备授权问题，请联系管理员迁移。
+清单里的 `apk_url` 指向 Gitee 下载服务器；`apk_url_alt` 指向 GitHub Release
+资产作为备用。正式包使用固定签名证书；不同签名的旧版本可能需要先卸载再安装。
+
+- 卸载会清除本地设置，内部设备标识可能与旧安装不同；已有 Plus 用户如遇设备授权问题，请通过账号恢复或联系管理员迁移。
 - 安装时如系统提示“未知来源”，请在系统设置中允许当前文件管理器/浏览器安装应用。
 
 ## 系统要求
@@ -55,7 +61,7 @@ https://raw.githubusercontent.com/youyoudezhuzhu/PushMi-Release/main/updates/sta
 ## 多音箱与 Plus
 
 - 默认同时最多 2 台音箱。
-- Plus：解除同时推送数量限制，永久授权；通过激活码绑定设备。授权与更新互不影响。
+- Plus：解除同时推送数量限制，永久授权；通过账号购买并绑定设备。授权与更新互不影响。
 
 ## 安装与更新
 
@@ -69,9 +75,9 @@ https://raw.githubusercontent.com/youyoudezhuzhu/PushMi-Release/main/updates/sta
 - **收不到通知/控制**：检查通知权限与后台运行限制。
 - **找不到音箱**：确认同一 Wi-Fi、路由器未开启 AP 隔离，并允许局域网发现。
 - **声音不同步/中断**：尝试降低音质或切换延迟策略；部分设备/系统可能受省电限制。
-- **更新失败或很慢**：新版 App 从 Gitee 稳定版渠道更新；旧版 App 读取的 GitHub
-  清单和 jsDelivr 镜像也已桥接到 Gitee，并保留 GitHub Pages 的 APK 作为备用
-  下载源；也可在设置中切换下载加速源。若仍失败，直接用上面的固定直链下载安装。
+- **更新失败或很慢**：新版 App 从 GitHub 读取更新清单、从 Gitee 下载 APK；
+  旧版 App 读取的 GitHub 清单、jsDelivr 镜像与 Pages 下载仍保留。若仍失败，
+  直接用上面的固定直链下载安装。
 
 ## 反馈
 
