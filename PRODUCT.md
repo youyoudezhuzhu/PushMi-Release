@@ -121,10 +121,12 @@ phone after signing in.
 
 - **Inferred:** the requested "账号登录系统接入" means a public web account /
   Plus page, because the Android app already has the complete native flow.
-- **Inferred:** the web account page will live at
-  `https://license.yiling.win/plus/pushmi/` so the existing HttpOnly cookie
-  session works without weakening it to a localStorage token.
-- **Inferred:** the Pages landing page links to that secure account page rather
-  than embedding a cross-site login form.
-- **Open:** whether the user later wants the whole PushMi site on a
-  `pushmi.yiling.win` custom domain. Not required for this change.
+- The web account page lives at `https://pushmi.yiling.win/plus/`. It talks to
+  `https://license.yiling.win` over CORS; both are same-site under `yiling.win`,
+  so the existing `__Host-pushmi_plus` HttpOnly cookie is first-party and no
+  weaker storage token is needed.
+- The old `https://license.yiling.win/plus/pushmi/` address stays as a legacy
+  entry point. The Pages landing page links to the new address.
+- `pushmi.yiling.win` is a Worker custom domain. It serves `/plus/` and the
+  client itself, and mirrors the public GitHub Pages site for every other path
+  so the canonical site also works there.
