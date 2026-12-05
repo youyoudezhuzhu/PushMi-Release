@@ -5,11 +5,11 @@
   "version_name": "2.6.23",
   "version_code": 79,
   "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.23/PushMi-2.6.23-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.23/PushMi-2.6.23-release-signed.apk",
   "sha256": "e56993b023ebfa4ffc6a77359ed30cc209f7a364366e520f753626d65e192a40",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "release_notes": "PushMi 2.6.23\n\n- 更新页简化渠道选择：稳定版 / 测试版不再显示多余的小字说明\n- 接入 Cloudflare 账号与永久授权流程\n- 支持支付宝购买与授权恢复（支付能力以服务端开关为准）\n- 更新源改为 Gitee 稳定版 / 测试版双渠道，并支持渠道切换\n- 完善更新包的版本号、SHA-256 与签名校验",
-  "notes": "PushMi 2.6.23\n\n- 更新页简化渠道选择：稳定版 / 测试版不再显示多余的小字说明\n- 接入 Cloudflare 账号与永久授权流程\n- 支持支付宝购买与授权恢复（支付能力以服务端开关为准）\n- 更新源改为 Gitee 稳定版 / 测试版双渠道，并支持渠道切换\n- 完善更新包的版本号、SHA-256 与签名校验",
-  "published_at": "2026-12-05T00:51:45Z",
-  "apk_url_alt": "https://youyoudezhuzhu.github.io/PushMi-Release/dl/latest.apk?v=79",
-  "source_commit": "538daab51ef9ac50dde8060527f13d5e9a62d750"
+  "source_commit": "538daab51ef9ac50dde8060527f13d5e9a62d750",
+  "release_notes": "PushMi 2.6.23 稳定版\n\n- 接入 Cloudflare 账号与永久授权\n- 更新页支持稳定版 / 测试版渠道\n- 完善更新包版本、摘要与签名校验",
+  "notes": "PushMi 2.6.23 稳定版\n\n- 接入 Cloudflare 账号与永久授权\n- 更新页支持稳定版 / 测试版渠道\n- 完善更新包版本、摘要与签名校验",
+  "published_at": "2026-12-05T00:51:45Z"
 }
