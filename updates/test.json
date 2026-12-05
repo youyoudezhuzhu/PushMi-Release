@@ -2,14 +2,14 @@
   "schema_version": 1,
   "channel": "test",
   "published": true,
-  "version_name": "2.6.23a1",
-  "version_code": 80,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.23a1/PushMi-2.6.23a1-release-signed.apk",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.23a1/PushMi-2.6.23a1-release-signed.apk",
-  "sha256": "5089940f15b558f60b772034abfa5850f6ae60dde2a3a952a15bd7e3de1e8aff",
+  "version_name": "2.6.23a2",
+  "version_code": 81,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.23a2/PushMi-2.6.23a2-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.23a2/PushMi-2.6.23a2-release-signed.apk",
+  "sha256": "cf97f79f78a5d7d442d5fd09adb2847c46e64b6f596a1e7cf32783fb4b30a33f",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "source_commit": "89769f1f36974c79097828621259d9a60233b9ad",
-  "release_notes": "PushMi 2.6.23a1 测试版\n\n- 更新检查与发布页切换至 GitHub，APK 由 Gitee 下载\n- 移除设备识别码展示与复制，仅保留内部授权绑定\n- 修复二级页面切换时背景缺失、页面重叠",
-  "notes": "PushMi 2.6.23a1 测试版\n\n- 更新检查与发布页切换至 GitHub，APK 由 Gitee 下载\n- 移除设备识别码展示与复制，仅保留内部授权绑定\n- 修复二级页面切换时背景缺失、页面重叠",
-  "published_at": "2026-12-05T03:15:47Z"
+  "source_commit": "78965622a248918d19bd79ec6efaff3d2233c965",
+  "release_notes": "PushMi 2.6.23a2 测试版\n\n- Plus 页面调整为账号、Plus 权益、购买三个区域\n- Plus 页面标题、权益、说明和按钮文案支持云端更新",
+  "notes": "PushMi 2.6.23a2 测试版\n\n- Plus 页面调整为账号、Plus 权益、购买三个区域\n- Plus 页面标题、权益、说明和按钮文案支持云端更新",
+  "published_at": "2026-12-05T07:05:01Z"
 }
