@@ -70,8 +70,8 @@ https://raw.githubusercontent.com/youyoudezhuzhu/PushMi-Release/main/updates/sta
 - **找不到音箱**：确认同一 Wi-Fi、路由器未开启 AP 隔离，并允许局域网发现。
 - **声音不同步/中断**：尝试降低音质或切换延迟策略；部分设备/系统可能受省电限制。
 - **更新失败或很慢**：新版 App 从 Gitee 稳定版渠道更新；旧版 App 读取的 GitHub
-  清单也已桥接到 Gitee，并保留 GitHub Pages 的 APK 作为备用下载源；
-  也可在设置中切换下载加速源。若仍失败，直接用上面的固定直链下载安装。
+  清单和 jsDelivr 镜像也已桥接到 Gitee，并保留 GitHub Pages 的 APK 作为备用
+  下载源；也可在设置中切换下载加速源。若仍失败，直接用上面的固定直链下载安装。
 
 ## 反馈
 
