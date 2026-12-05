@@ -9,6 +9,7 @@ const tabs = [...document.querySelectorAll('[data-screen]')];
 const panel = document.querySelector('#screen-panel');
 const image = document.querySelector('#screen-image');
 const caption = document.querySelector('#screen-caption');
+const captionTitle = caption?.querySelector('.screen-title');
 
 function selectScreen(tab, focus = false) {
   const screen = screens[tab.dataset.screen];
@@ -22,7 +23,7 @@ function selectScreen(tab, focus = false) {
   image.alt = screen.alt;
   image.width = screen.width;
   image.height = screen.height;
-  caption.firstChild.textContent = `${screen.caption} `;
+  if (captionTitle) captionTitle.textContent = screen.caption;
   panel.setAttribute('aria-labelledby', tab.id);
   if (focus) tab.focus();
 }
@@ -39,6 +40,37 @@ for (const tab of tabs) {
     if (next === undefined) return;
     event.preventDefault();
     selectScreen(tabs[next], true);
+  });
+}
+
+// A small, honest demo of the per-room volume control. The values are local
+// illustration only; nothing is sent to a speaker or server.
+for (const input of document.querySelectorAll('[data-room-volume]')) {
+  const label = input.closest('.mixer-room')?.querySelector('[data-volume-label]');
+  const paint = () => {
+    const value = Math.min(100, Math.max(0, Number(input.value) || 0));
+    input.style.setProperty('--level', `${value}%`);
+    if (label) label.textContent = `${value}%`;
+  };
+  input.addEventListener('input', paint);
+  paint();
+}
+
+// Show the two capture modes without pretending the site controls a phone.
+const captureBlock = document.querySelector('.capture-block');
+const captureButtons = [...document.querySelectorAll('[data-capture-mode]')];
+const captureLabel = document.querySelector('[data-capture-label]');
+const captureNote = document.querySelector('[data-capture-note]');
+for (const button of captureButtons) {
+  button.addEventListener('click', () => {
+    const mode = button.dataset.captureMode;
+    if (!captureBlock || (mode !== 'all' && mode !== 'single')) return;
+    captureBlock.dataset.mode = mode;
+    for (const item of captureButtons) item.setAttribute('aria-pressed', String(item === button));
+    if (captureLabel) captureLabel.textContent = mode === 'single' ? '正在传送：音乐' : '正在传送：全部应用';
+    if (captureNote) captureNote.textContent = mode === 'single'
+      ? '只有选中的 App 会把声音送到音箱。'
+      : '音乐、视频和游戏的声音都会送到音箱。';
   });
 }
 
@@ -65,14 +97,15 @@ async function loadRelease() {
     });
     if (typeof release.sha256 === 'string' && /^[a-f\d]{64}$/i.test(release.sha256)) {
       checksumValue = release.sha256;
-      checksum.textContent = checksumValue;
-      copyButton.disabled = false;
+      if (checksum) checksum.textContent = checksumValue;
+      if (copyButton) copyButton.disabled = false;
     }
     if (typeof release.apk_url_alt === 'string') {
       const mirror = new URL(release.apk_url_alt);
       if (mirror.protocol === 'https:' && mirror.hostname === 'github.com' &&
           mirror.pathname.startsWith('/youyoudezhuzhu/PushMi-Release/releases/download/')) {
-        document.querySelector('#mirror-download').href = mirror.href;
+        const mirrorLink = document.querySelector('#mirror-download');
+        if (mirrorLink) mirrorLink.href = mirror.href;
       }
     }
   } catch {
@@ -80,7 +113,7 @@ async function loadRelease() {
   }
 }
 
-copyButton.addEventListener('click', async () => {
+copyButton?.addEventListener('click', async () => {
   if (!checksumValue) return;
   try {
     await navigator.clipboard.writeText(checksumValue);
