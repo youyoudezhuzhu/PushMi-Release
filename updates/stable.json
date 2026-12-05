@@ -2,14 +2,14 @@
   "schema_version": 1,
   "channel": "stable",
   "published": true,
-  "version_name": "2.6.22",
-  "version_code": 77,
-  "apk_url": "https://youyoudezhuzhu.github.io/PushMi-Release/dl/latest.apk?v=77",
-  "sha256": "be67e41810047daa4e4800562fbe6644d57bc9ef5ed3c883a0976b00671098e4",
+  "version_name": "2.6.23",
+  "version_code": 79,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.23/PushMi-2.6.23-release-signed.apk",
+  "sha256": "e56993b023ebfa4ffc6a77359ed30cc209f7a364366e520f753626d65e192a40",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "release_notes": "## PushMi 2.6.22\n\n**修复暂停/恢复被 RTSP 时钟应答反复重启的问题**\n\n- 修复：接收端（如 FusionPlay 1.7.5）发送 `SETUP` 使用 CSeq 2 时，我们的 TIME_OFFSET 序列号复用了编解码协商的 CSeq，导致每个时钟应答触发新的 SETUP/PLAY，反复覆盖暂停状态——表现为暂停后进度条继续走、音箱显示仍在播放\n- 现在每条连接独立分配发送端 CSeq，WFD 协商只在对应请求的应答上推进；实测两次接收端暂停/恢复循环：只启动一次流、暂停期间进度不动、恢复后正常推进\n- 包含 2.6.21 的全部改进：妙播封面/歌名/歌手/进度同步、音箱反向控制（暂停/上一曲/下一曲/跳转）、暂停状态同步、心跳看门狗、诊断增强等\n\n版本 2.6.22 / 77；生产签名 `9f97b2e8…`。",
-  "notes": "## PushMi 2.6.22\n\n**修复暂停/恢复被 RTSP 时钟应答反复重启的问题**\n\n- 修复：接收端（如 FusionPlay 1.7.5）发送 `SETUP` 使用 CSeq 2 时，我们的 TIME_OFFSET 序列号复用了编解码协商的 CSeq，导致每个时钟应答触发新的 SETUP/PLAY，反复覆盖暂停状态——表现为暂停后进度条继续走、音箱显示仍在播放\n- 现在每条连接独立分配发送端 CSeq，WFD 协商只在对应请求的应答上推进；实测两次接收端暂停/恢复循环：只启动一次流、暂停期间进度不动、恢复后正常推进\n- 包含 2.6.21 的全部改进：妙播封面/歌名/歌手/进度同步、音箱反向控制（暂停/上一曲/下一曲/跳转）、暂停状态同步、心跳看门狗、诊断增强等\n\n版本 2.6.22 / 77；生产签名 `9f97b2e8…`。",
-  "published_at": "2026-11-09T07:50:00Z",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.22/pushmi-2.6.22-release-signed.apk",
-  "source_commit": "6331a3a05571d3a92b300974600790df4599a16e"
+  "release_notes": "PushMi 2.6.23\n\n- 更新页简化渠道选择：稳定版 / 测试版不再显示多余的小字说明\n- 接入 Cloudflare 账号与永久授权流程\n- 支持支付宝购买与授权恢复（支付能力以服务端开关为准）\n- 更新源改为 Gitee 稳定版 / 测试版双渠道，并支持渠道切换\n- 完善更新包的版本号、SHA-256 与签名校验",
+  "notes": "PushMi 2.6.23\n\n- 更新页简化渠道选择：稳定版 / 测试版不再显示多余的小字说明\n- 接入 Cloudflare 账号与永久授权流程\n- 支持支付宝购买与授权恢复（支付能力以服务端开关为准）\n- 更新源改为 Gitee 稳定版 / 测试版双渠道，并支持渠道切换\n- 完善更新包的版本号、SHA-256 与签名校验",
+  "published_at": "2026-12-05T00:51:45Z",
+  "apk_url_alt": "https://youyoudezhuzhu.github.io/PushMi-Release/dl/latest.apk?v=79",
+  "source_commit": "538daab51ef9ac50dde8060527f13d5e9a62d750"
 }
