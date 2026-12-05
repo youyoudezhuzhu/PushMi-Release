@@ -1,16 +1,18 @@
 name: Deploy Pages download mirror
 
-# Stable releases update docs/dl/stable.json before the GitHub Release is
-# published. This workflow only stages the release APK into the Pages artifact
-# and deploys the site; it never commits metadata and never deletes releases.
+# Every published release (stable or test) stages the newest stable and newest
+# test APK into the Pages artifact, then deploys the site. Metadata is committed
+# by publish-release.py; this workflow never commits, edits Releases, or deletes
+# anything. Dispatch with deploy_only=true to deploy hand-edited docs/dl/*.json.
 on:
   release:
     types: [published]
   workflow_dispatch:
     inputs:
-      tag:
-        description: Release tag to deploy (defaults to the latest stable release)
-        required: false
+      deploy_only:
+        description: Deploy committed docs/ without replacing manifests from Releases
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,7 +25,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -34,45 +35,103 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Resolve stable release tag
+      - name: Resolve newest stable and test releases
         id: rel
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          INPUT_TAG: ${{ inputs.tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          EVENT_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           set -euo pipefail
-          if [ -n "${INPUT_TAG:-}" ]; then
-            tag="$INPUT_TAG"
-          elif [ "${{ github.event_name }}" = "release" ]; then
-            tag="${{ github.event.release.tag_name }}"
-          else
-            tag="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
-              --json tagName,isPrerelease \
-              --jq '[.[] | select(.isPrerelease == false)][0].tagName')"
+          releases="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
+            --json tagName,isPrerelease,publishedAt)"
+          stable="$(jq -r '[.[] | select(.isPrerelease == false)] | sort_by(.publishedAt) | reverse | .[0].tagName // ""' <<<"$releases")"
+          test="$(jq -r '[.[] | select(.isPrerelease == true)] | sort_by(.publishedAt) | reverse | .[0].tagName // ""' <<<"$releases")"
+          # The release that fired this run is authoritative even if the API
+          # list has not caught up yet.
+          if [ -n "${EVENT_TAG:-}" ]; then
+            if [ "${EVENT_PRERELEASE:-false}" = "true" ]; then
+              test="$EVENT_TAG"
+            else
+              stable="$EVENT_TAG"
+            fi
           fi
-          test -n "$tag"
-          case "$tag" in
-            *[ab][0-9]) echo "::error::test release $tag must not be deployed as stable"; exit 1 ;;
-          esac
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          mkdir -p /tmp/rel
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
-            --pattern 'update-manifest.json' --pattern '*.apk' --dir /tmp/rel
+          echo "stable=$stable" >> "$GITHUB_OUTPUT"
+          echo "test=$test" >> "$GITHUB_OUTPUT"
+          echo "newest stable: ${stable:-none}"
+          echo "newest test:   ${test:-none}"
 
-      - name: Verify APK and stage the Pages artifact
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STABLE_TAG: ${{ steps.rel.outputs.stable }}
+          TEST_TAG: ${{ steps.rel.outputs.test }}
         run: |
           set -euo pipefail
-          manifest=/tmp/rel/update-manifest.json
-          apk="$(find /tmp/rel -maxdepth 1 -name '*.apk' | head -n1)"
-          test -n "$apk" || { echo "::error::no APK asset"; exit 1; }
-          expected="$(python3 -c 'import json;print(json.load(open("/tmp/rel/update-manifest.json"))["sha256"])')"
-          actual="$(sha256sum "$apk" | awk '{print $1}')"
-          [ "$actual" = "$expected" ] || { echo "::error::APK SHA-256 mismatch"; exit 1; }
-          version="$(python3 -c 'import json;print(json.load(open("/tmp/rel/update-manifest.json"))["version_name"])')"
-          cp "$apk" docs/dl/latest.apk
-          cp /tmp/rel/update-manifest.json docs/dl/stable.json
-          printf '%s  %s\n' "$actual" "$(basename "$apk")" > "docs/dl/SHA256SUMS-${version}.txt"
-          echo "staged $(basename "$apk") as docs/dl/latest.apk ($actual)"
+          mkdir -p /tmp/stable /tmp/test
+          if [ -n "$STABLE_TAG" ]; then
+            gh release download "$STABLE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern 'update-manifest.json' --pattern '*.apk' --dir /tmp/stable
+          fi
+          if [ -n "$TEST_TAG" ]; then
+            gh release download "$TEST_TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern 'update-manifest.json' --pattern '*.apk' --dir /tmp/test
+          fi
+
+      - name: Verify and stage both channels
+        env:
+          STABLE_TAG: ${{ steps.rel.outputs.stable }}
+          TEST_TAG: ${{ steps.rel.outputs.test }}
+          DEPLOY_ONLY: ${{ inputs.deploy_only }}
+        run: |
+          set -euo pipefail
+
+          stage_channel() {
+            local channel="$1" tag="$2" dir="$3" apk_name="$4"
+            if [ -z "$tag" ]; then
+              echo "::warning::no $channel release; removing $channel Pages files"
+              rm -f "docs/dl/$apk_name" "docs/dl/$channel.json"
+              return 0
+            fi
+
+            local manifest="$dir/update-manifest.json"
+            local apk_count apk expected actual version manifest_channel sums
+            apk_count="$(find "$dir" -maxdepth 1 -name '*.apk' | wc -l)"
+            [ "$apk_count" -eq 1 ] || {
+              echo "::error::$channel release must have exactly one APK (found $apk_count)"; exit 1;
+            }
+            apk="$(find "$dir" -maxdepth 1 -name '*.apk' -print -quit)"
+            test -f "$manifest" || { echo "::error::no $channel update manifest"; exit 1; }
+
+            expected="$(jq -r '.sha256' "$manifest")"
+            actual="$(sha256sum "$apk" | awk '{print $1}')"
+            [ "$actual" = "$expected" ] || { echo "::error::$channel APK SHA-256 mismatch"; exit 1; }
+
+            version="$(jq -r '.version_name' "$manifest")"
+            manifest_channel="$(jq -r '.channel' "$manifest")"
+            [ "$manifest_channel" = "$channel" ] || {
+              echo "::error::$channel manifest has channel=$manifest_channel"; exit 1;
+            }
+            [ "v$version" = "$tag" ] || {
+              echo "::error::$channel manifest version $version does not match tag $tag"; exit 1;
+            }
+
+            cp "$apk" "docs/dl/$apk_name"
+            if [ "${DEPLOY_ONLY:-false}" != "true" ]; then
+              cp "$manifest" "docs/dl/$channel.json"
+            fi
+            if [ "$channel" = "stable" ]; then
+              sums="SHA256SUMS-${version}.txt"
+            else
+              sums="SHA256SUMS-test-${version}.txt"
+            fi
+            printf '%s  %s\n' "$actual" "$(basename "$apk")" > "docs/dl/$sums"
+            echo "staged $channel $version -> docs/dl/$apk_name ($actual)"
+          }
+
+          rm -f docs/dl/SHA256SUMS-*.txt
+          stage_channel stable "$STABLE_TAG" /tmp/stable latest.apk
+          stage_channel test "$TEST_TAG" /tmp/test latest-test.apk
 
       - uses: actions/configure-pages@v5
 
