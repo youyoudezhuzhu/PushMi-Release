@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "channel": "stable",
+  "published": true,
+  "version_name": "2.6.25",
+  "version_code": 84,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.25/PushMi-2.6.25-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.25/PushMi-2.6.25-release-signed.apk",
+  "sha256": "c91fc551913a30adfd801a21d6161fa13ad21c978904177466d17bc7e83723a9",
+  "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
+  "source_commit": "88e5b27dba9eb74340092c2257399cc4fbac7586",
+  "release_notes": "PushMi 2.6.25 稳定版\n\n- 修复免费版在首页勾选第三台音箱时没有提示 PushMi Plus 的问题；现在会先弹出升级提示，不会再出现已勾选但没有音量条的情况",
+  "notes": "PushMi 2.6.25 稳定版\n\n- 修复免费版在首页勾选第三台音箱时没有提示 PushMi Plus 的问题；现在会先弹出升级提示，不会再出现已勾选但没有音量条的情况",
+  "published_at": "2026-12-07T15:11:16Z"
+}
