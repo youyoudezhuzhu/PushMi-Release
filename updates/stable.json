@@ -2,14 +2,14 @@
   "schema_version": 1,
   "channel": "stable",
   "published": true,
-  "version_name": "2.6.24",
-  "version_code": 83,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.24/PushMi-2.6.24-release-signed.apk",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.24/PushMi-2.6.24-release-signed.apk",
-  "sha256": "af61446affd56b65984e4dc3afc222e625d12ebfbd9ecddab146535c0ed79c1f",
+  "version_name": "2.6.25",
+  "version_code": 84,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.25/PushMi-2.6.25-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.25/PushMi-2.6.25-release-signed.apk",
+  "sha256": "c91fc551913a30adfd801a21d6161fa13ad21c978904177466d17bc7e83723a9",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "source_commit": "ec49cd2d732f0122a34d526bcdfbf9920bc02652",
-  "release_notes": "PushMi 2.6.24 稳定版\n\n- 更新检查优先从 GitHub Pages 获取，失败时自动回退\n- 更新说明和下载地址可在 Pages 清单中维护，无需重新发版\n- Plus 页面按账号、权益、购买顺序重新排列\n- 移除设备码展示与复制功能\n- 修复进入二级页面时背景透明导致的页面重叠",
-  "notes": "PushMi 2.6.24 稳定版\n\n- 更新检查优先从 GitHub Pages 获取，失败时自动回退\n- 更新说明和下载地址可在 Pages 清单中维护，无需重新发版\n- Plus 页面按账号、权益、购买顺序重新排列\n- 移除设备码展示与复制功能\n- 修复进入二级页面时背景透明导致的页面重叠",
-  "published_at": "2026-12-05T09:45:42Z"
+  "source_commit": "88e5b27dba9eb74340092c2257399cc4fbac7586",
+  "release_notes": "PushMi 2.6.25 稳定版\n\n- 修复免费版在首页勾选第三台音箱时没有提示 PushMi Plus 的问题；现在会先弹出升级提示，不会再出现已勾选但没有音量条的情况",
+  "notes": "PushMi 2.6.25 稳定版\n\n- 修复免费版在首页勾选第三台音箱时没有提示 PushMi Plus 的问题；现在会先弹出升级提示，不会再出现已勾选但没有音量条的情况",
+  "published_at": "2026-12-07T15:11:16Z"
 }
