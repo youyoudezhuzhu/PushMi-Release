@@ -2,14 +2,14 @@
   "schema_version": 1,
   "channel": "test",
   "published": true,
-  "version_name": "2.6.23a3",
-  "version_code": 82,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.23a3/PushMi-2.6.23a3-release-signed.apk",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.23a3/PushMi-2.6.23a3-release-signed.apk",
-  "sha256": "e1844a81d3dff69bc6c0e3b46846bb95705082f7f4f549e6a26f6b9c6ca70c09",
+  "version_name": "2.6.25a1",
+  "version_code": 85,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.25a1/PushMi-2.6.25a1-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.25a1/PushMi-2.6.25a1-release-signed.apk",
+  "sha256": "b55d4f13512d77e1ed922041330ed6f566e47a32d3a02085b979c87b466b9cb4",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "source_commit": "9eef8baa5e5eef33006146621f8fb3c2e6ae5e1d",
-  "release_notes": "PushMi 2.6.23a3 测试版\n\n- 更新检查改为优先从 GitHub Pages 获取，失败时自动回退\n- 更新说明和下载地址可在 Pages 清单中维护，无需重新发版",
-  "notes": "PushMi 2.6.23a3 测试版\n\n- 更新检查改为优先从 GitHub Pages 获取，失败时自动回退\n- 更新说明和下载地址可在 Pages 清单中维护，无需重新发版",
-  "published_at": "2026-12-05T09:09:21Z"
+  "source_commit": "8fd3031f57a66a0a63411dcd3975f8969a472d13",
+  "release_notes": "PushMi 2.6.25a1 测试版\n\n- 小爱音箱名称改为从妙播协议读取设备上的真实名称，不再使用手动自定义的名称\n- 已移除自定义名称入口；以前保存的名称不会再覆盖音箱的真实名称\n- 音箱详情中的型号和固件版本会优先显示设备返回的信息",
+  "notes": "PushMi 2.6.25a1 测试版\n\n- 小爱音箱名称改为从妙播协议读取设备上的真实名称，不再使用手动自定义的名称\n- 已移除自定义名称入口；以前保存的名称不会再覆盖音箱的真实名称\n- 音箱详情中的型号和固件版本会优先显示设备返回的信息",
+  "published_at": "2026-12-08T15:31:51Z"
 }
