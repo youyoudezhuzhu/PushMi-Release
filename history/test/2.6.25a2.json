@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "channel": "test",
+  "published": true,
+  "version_name": "2.6.25a2",
+  "version_code": 86,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.25a2/PushMi-2.6.25a2-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.25a2/PushMi-2.6.25a2-release-signed.apk",
+  "sha256": "a663792dab0e24ff4ec8f4e53cf46b0e67ce23db8c9bf863a1a33aed3c5d6b37",
+  "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
+  "source_commit": "c2ae5bc60055666349d72a1b5240fdd843eb5745",
+  "release_notes": "PushMi 2.6.25a2 测试版\n\n- 加强了安装包完整性校验，二次打包或非官方签名的版本无法使用妙播功能\n- 修改系统时间不能再延长或恢复已到期的 Plus 权益",
+  "notes": "PushMi 2.6.25a2 测试版\n\n- 加强了安装包完整性校验，二次打包或非官方签名的版本无法使用妙播功能\n- 修改系统时间不能再延长或恢复已到期的 Plus 权益",
+  "published_at": "2026-12-09T08:49:27Z"
+}
