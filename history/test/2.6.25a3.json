@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "channel": "test",
+  "published": true,
+  "version_name": "2.6.25a3",
+  "version_code": 87,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.25a3/PushMi-2.6.25a3-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.25a3/PushMi-2.6.25a3-release-signed.apk",
+  "sha256": "865b616333fda9ac64f966f19aef507f77f81c06638883645a83d46b9cd195a1",
+  "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
+  "source_commit": "2a43b5257b3ab5fcdb52b1298c412ff426840912",
+  "release_notes": "PushMi 2.6.25a3 测试版\n\n- 重做底部悬浮菜单，液态玻璃更通透\n- 修复推送详情页暂停按钮文字被截断\n- 更新渠道支持点击整行切换",
+  "notes": "PushMi 2.6.25a3 测试版\n\n- 重做底部悬浮菜单，液态玻璃更通透\n- 修复推送详情页暂停按钮文字被截断\n- 更新渠道支持点击整行切换",
+  "published_at": "2026-12-09T13:05:34Z"
+}
