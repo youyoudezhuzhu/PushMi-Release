@@ -2,14 +2,14 @@
   "schema_version": 1,
   "channel": "test",
   "published": true,
-  "version_name": "2.6.25a4",
-  "version_code": 88,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.25a4/PushMi-2.6.25a4-release-signed.apk",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.25a4/PushMi-2.6.25a4-release-signed.apk",
-  "sha256": "ba10c5378bf3623aac28253e7b93a5ef9f3974ae36ecda49ef1cc2bbc17067be",
+  "version_name": "2.6.26a1",
+  "version_code": 90,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.26a1/PushMi-2.6.26a1-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.26a1/PushMi-2.6.26a1-release-signed.apk",
+  "sha256": "e0171669b8d36feb0575f19b8771e7cf5db39d1692a7ddd9fc2b04e8c1ad005b",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "source_commit": "ad96f7468a1b4925489f5f1dc11b6a0ba631414f",
-  "release_notes": "PushMi 2.6.25a4 测试版\n\n- 优化悬浮菜单静止质感，消除边缘泛红",
-  "notes": "PushMi 2.6.25a4 测试版\n\n- 优化悬浮菜单静止质感，消除边缘泛红",
-  "published_at": "2026-12-09T13:56:39Z"
+  "source_commit": "3c12534d5d533d11a88e8a4ca73ea2b2adb9bebf",
+  "release_notes": "PushMi 2.6.26a1 测试版\n\n- 缩短音箱连接等待，推送启动更快",
+  "notes": "PushMi 2.6.26a1 测试版\n\n- 缩短音箱连接等待，推送启动更快",
+  "published_at": "2026-12-10T16:19:19Z"
 }
