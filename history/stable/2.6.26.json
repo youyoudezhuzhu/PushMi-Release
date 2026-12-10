@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "channel": "stable",
+  "published": true,
+  "version_name": "2.6.26",
+  "version_code": 89,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.26/PushMi-2.6.26-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.26/PushMi-2.6.26-release-signed.apk",
+  "sha256": "137561746cf4ddc611e9bb11e0dbeecfb51a4a8e05c2bad7cf45529bea5db930",
+  "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
+  "source_commit": "b13952c0beb8c1191a61da2275887712e0221c7d",
+  "release_notes": "PushMi 2.6.26 稳定版\n\n- 重做底部悬浮菜单，液态玻璃更通透\n- 音箱名称改为读取设备真实名称\n- 加强安装包签名校验，防止二次打包",
+  "notes": "PushMi 2.6.26 稳定版\n\n- 重做底部悬浮菜单，液态玻璃更通透\n- 音箱名称改为读取设备真实名称\n- 加强安装包签名校验，防止二次打包",
+  "published_at": "2026-12-10T16:07:10Z"
+}
