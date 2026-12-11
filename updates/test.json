@@ -2,14 +2,14 @@
   "schema_version": 1,
   "channel": "test",
   "published": true,
-  "version_name": "2.6.26a1",
-  "version_code": 90,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.26a1/PushMi-2.6.26a1-release-signed.apk",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.26a1/PushMi-2.6.26a1-release-signed.apk",
-  "sha256": "e0171669b8d36feb0575f19b8771e7cf5db39d1692a7ddd9fc2b04e8c1ad005b",
+  "version_name": "2.6.26a2",
+  "version_code": 91,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.26a2/PushMi-2.6.26a2-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.26a2/PushMi-2.6.26a2-release-signed.apk",
+  "sha256": "fd35df924f99a4d7cad5b278316adce70bfc3e716bb775a65b5ad4b55260669f",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "source_commit": "3c12534d5d533d11a88e8a4ca73ea2b2adb9bebf",
-  "release_notes": "PushMi 2.6.26a1 测试版\n\n- 缩短音箱连接等待，推送启动更快",
-  "notes": "PushMi 2.6.26a1 测试版\n\n- 缩短音箱连接等待，推送启动更快",
-  "published_at": "2026-12-10T16:19:19Z"
+  "source_commit": "d1ee60609d38b0153e730a4b09a3e6e2c02b27cb",
+  "release_notes": "PushMi 2.6.26a2 测试版\n\n- 缩短均衡与稳定档的开播缓冲，起播更快",
+  "notes": "PushMi 2.6.26a2 测试版\n\n- 缩短均衡与稳定档的开播缓冲，起播更快",
+  "published_at": "2026-12-11T00:27:42Z"
 }
