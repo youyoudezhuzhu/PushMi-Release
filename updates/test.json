@@ -2,14 +2,14 @@
   "schema_version": 1,
   "channel": "test",
   "published": true,
-  "version_name": "2.6.26a3",
-  "version_code": 92,
-  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.26a3/PushMi-2.6.26a3-release-signed.apk",
-  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.26a3/PushMi-2.6.26a3-release-signed.apk",
-  "sha256": "b777f4ce47a636b4d285cb6be83b5bab82fbaa91a4f4dd59b9cdadd3b890dbb9",
+  "version_name": "2.6.26a4",
+  "version_code": 93,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.26a4/PushMi-2.6.26a4-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.26a4/PushMi-2.6.26a4-release-signed.apk",
+  "sha256": "90f0753e9d42afe49d43467a136f534fff65e70e5da09dc268de5344a6c31d8f",
   "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
-  "source_commit": "1224195952ffd7accb85c7fc2909ebfcc0b6b769",
-  "release_notes": "PushMi 2.6.26a3 测试版\n\n- 重做 Plus 页面布局与套餐选择\n- 修复授权提示点关闭无反应\n- 进入 Plus 页自动更新文案",
-  "notes": "PushMi 2.6.26a3 测试版\n\n- 重做 Plus 页面布局与套餐选择\n- 修复授权提示点关闭无反应\n- 进入 Plus 页自动更新文案",
-  "published_at": "2026-12-12T06:26:28Z"
+  "source_commit": "d8d2e6410f5b81b28c6b96e3a2fa4a94f12e43bf",
+  "release_notes": "PushMi 2.6.26a4 测试版\n\n- 精简 Plus 页面说明文字\n- 会员状态改为星标角标\n- 邮箱不再显示验证括号",
+  "notes": "PushMi 2.6.26a4 测试版\n\n- 精简 Plus 页面说明文字\n- 会员状态改为星标角标\n- 邮箱不再显示验证括号",
+  "published_at": "2026-12-12T12:13:37Z"
 }
