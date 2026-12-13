@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "channel": "test",
+  "published": true,
+  "version_name": "2.6.26a5",
+  "version_code": 94,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.26a5/PushMi-2.6.26a5-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.26a5/PushMi-2.6.26a5-release-signed.apk",
+  "sha256": "98875f22487a03b12cbe238462c3a288742f47b9506621444fa4172f72860180",
+  "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
+  "source_commit": "19393927de8665ca365477249da6176fa85c2e5a",
+  "release_notes": "PushMi 2.6.26a5 测试版\n\n- Plus 权益列表统一使用勾选",
+  "notes": "PushMi 2.6.26a5 测试版\n\n- Plus 权益列表统一使用勾选",
+  "published_at": "2026-12-13T04:42:29Z"
+}
