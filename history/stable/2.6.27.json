@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "channel": "stable",
+  "published": true,
+  "version_name": "2.6.27",
+  "version_code": 95,
+  "apk_url": "https://gitee.com/youyoudezhuzhu/pushmi-release/releases/download/v2.6.27/PushMi-2.6.27-release-signed.apk",
+  "apk_url_alt": "https://github.com/youyoudezhuzhu/PushMi-Release/releases/download/v2.6.27/PushMi-2.6.27-release-signed.apk",
+  "sha256": "d1f1e6ce30d7d8723baaa08669d04b29b366a213de15fc2ed2584ea134b1fa3d",
+  "signer_sha256": "9f97b2e8c1d254dde1878b8448e6840dbe968d9cb4f6c04c5a6694493cf5a28b",
+  "source_commit": "8b167ecac6264327c73a15cd17b3ee21a095a6cd",
+  "release_notes": "PushMi 2.6.27 稳定版\n\n- 缩短音箱连接与开播等待，启动更快\n- 重做 Plus 页面，弱网下仍可查看方案\n- 支持应用内扫码付款并优化确认体验",
+  "notes": "PushMi 2.6.27 稳定版\n\n- 缩短音箱连接与开播等待，启动更快\n- 重做 Plus 页面，弱网下仍可查看方案\n- 支持应用内扫码付款并优化确认体验",
+  "published_at": "2026-12-24T07:55:16Z"
+}
